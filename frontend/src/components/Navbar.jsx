@@ -23,6 +23,7 @@ function Navbar({ currentPath, onNavigate }) {
           <button
             key={link.path}
             className={currentPath === link.path ? "active" : ""}
+            aria-current={currentPath === link.path ? "page" : undefined}
             onClick={() => onNavigate(link.path)}
           >
             {link.label}
