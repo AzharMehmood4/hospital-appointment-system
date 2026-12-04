@@ -1,7 +1,9 @@
 function DoctorCard({ doctor, onView, onBook }) {
   return (
     <article className="doctor-card">
-      <div className="doctor-avatar">{doctor.name.replace("Dr. ", "").charAt(0)}</div>
+      <div className="doctor-avatar" aria-hidden="true">
+        {doctor.name.replace("Dr. ", "").charAt(0)}
+      </div>
       <div className="doctor-card-body">
         <span className="eyebrow">{doctor.specialization}</span>
         <h3>{doctor.name}</h3>
@@ -9,10 +11,10 @@ function DoctorCard({ doctor, onView, onBook }) {
         <p>{doctor.room}</p>
       </div>
       <div className="doctor-actions">
-        <button className="ghost-btn" onClick={() => onView(doctor.id)}>
+        <button className="ghost-btn" aria-label={`View details for ${doctor.name}`} onClick={() => onView(doctor.id)}>
           Details
         </button>
-        <button className="primary-btn" onClick={() => onBook(doctor.name)}>
+        <button className="primary-btn" aria-label={`Book an appointment with ${doctor.name}`} onClick={() => onBook(doctor.name)}>
           Book
         </button>
       </div>
