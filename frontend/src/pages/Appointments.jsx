@@ -54,6 +54,7 @@ function Appointments() {
       <section className="toolbar">
         <form className="search-box" onSubmit={handleSearch}>
           <input
+            aria-label="Search appointments"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search patient, doctor, or email"
@@ -62,9 +63,15 @@ function Appointments() {
             Search
           </button>
         </form>
-        <div className="segmented">
+        <div className="segmented" role="group" aria-label="Filter appointments by status">
           {statuses.map((item) => (
-            <button key={item} className={status === item ? "active" : ""} onClick={() => setStatus(item)}>
+            <button
+              key={item}
+              type="button"
+              className={status === item ? "active" : ""}
+              aria-pressed={status === item}
+              onClick={() => setStatus(item)}
+            >
               {item}
             </button>
           ))}
