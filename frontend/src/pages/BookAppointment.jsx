@@ -82,15 +82,15 @@ function BookAppointment({ queryDoctor, onNavigate }) {
           <div className="form-grid">
             <label>
               Patient Name
-              <input name="patientName" value={formData.patientName} onChange={handleChange} required />
+              <input name="patientName" autoComplete="name" value={formData.patientName} onChange={handleChange} required />
             </label>
             <label>
               Email
-              <input type="email" name="email" value={formData.email} onChange={handleChange} required />
+              <input type="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} required />
             </label>
             <label>
               Phone
-              <input name="phone" value={formData.phone} onChange={handleChange} required />
+              <input name="phone" type="tel" autoComplete="tel" inputMode="tel" value={formData.phone} onChange={handleChange} required />
             </label>
             <label>
               Doctor
