@@ -12,6 +12,12 @@ const emptyForm = {
   reason: "",
 };
 
+function getToday() {
+  const localDate = new Date();
+  localDate.setMinutes(localDate.getMinutes() - localDate.getTimezoneOffset());
+  return localDate.toISOString().slice(0, 10);
+}
+
 function BookAppointment({ queryDoctor, onNavigate }) {
   const [formData, setFormData] = useState(emptyForm);
   const [appointments, setAppointments] = useState([]);
@@ -98,7 +104,7 @@ function BookAppointment({ queryDoctor, onNavigate }) {
             </label>
             <label>
               Date
-              <input type="date" name="appointmentDate" value={formData.appointmentDate} onChange={handleChange} required />
+              <input type="date" name="appointmentDate" min={getToday()} value={formData.appointmentDate} onChange={handleChange} required />
             </label>
             <label>
               Time
