@@ -34,8 +34,13 @@ function Appointments() {
   };
 
   const handleStatusUpdate = async (id, nextStatus) => {
-    await updateAppointmentStatus(id, nextStatus);
-    fetchAppointments();
+    try {
+      setMessage("");
+      await updateAppointmentStatus(id, nextStatus);
+      fetchAppointments();
+    } catch {
+      setMessage("Could not update the appointment status.");
+    }
   };
 
   const handleDelete = async (id) => {
