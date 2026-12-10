@@ -44,8 +44,17 @@ function Appointments() {
   };
 
   const handleDelete = async (id) => {
-    await deleteAppointment(id);
-    fetchAppointments();
+    if (!window.confirm("Cancel this appointment? This action cannot be undone.")) {
+      return;
+    }
+
+    try {
+      setMessage("");
+      await deleteAppointment(id);
+      fetchAppointments();
+    } catch {
+      setMessage("Could not cancel the appointment.");
+    }
   };
 
   return (
