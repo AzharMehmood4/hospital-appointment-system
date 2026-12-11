@@ -19,7 +19,9 @@ function DoctorDetails({ doctorId, onNavigate }) {
   return (
     <main className="page-shell">
       <section className="doctor-detail">
-        <div className="doctor-avatar large">{doctor.name.replace("Dr. ", "").charAt(0)}</div>
+        <div className="doctor-avatar large" aria-hidden="true">
+          {doctor.name.replace("Dr. ", "").charAt(0)}
+        </div>
         <div>
           <span className="eyebrow">{doctor.specialization}</span>
           <h1>{doctor.name}</h1>
@@ -34,7 +36,7 @@ function DoctorDetails({ doctorId, onNavigate }) {
               <strong>{doctor.room}</strong>
             </div>
           </div>
-          <div className="slot-list wide">
+          <div className="slot-list wide" aria-label={`Available appointment times for ${doctor.name}`}>
             {doctor.availability.map((slot) => (
               <span key={slot}>{slot}</span>
             ))}
