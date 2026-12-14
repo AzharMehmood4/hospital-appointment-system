@@ -123,7 +123,7 @@ function BookAppointment({ queryDoctor, onNavigate }) {
             </label>
           </div>
 
-          {message && <p className="notice">{message}</p>}
+          {message && <p className="notice" aria-live="polite">{message}</p>}
 
           <div className="form-actions">
             <button className="primary-btn" type="submit" disabled={isSubmitting}>

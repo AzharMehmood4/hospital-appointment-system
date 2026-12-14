@@ -17,9 +17,6 @@ function About() {
             <li>Search and status filters</li>
             <li>Admin dashboard statistics</li>
             <li>MongoDB appointment storage</li>
-            <li>Search and status filters</li>
-            <li>Admin dashboard statistics</li>
-            <li>MongoDB appointment storage</li>
           </ul>
         </div>
       </section>
