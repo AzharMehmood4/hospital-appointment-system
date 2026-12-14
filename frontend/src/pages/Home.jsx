@@ -2,6 +2,8 @@ import DoctorCard from "../components/DoctorCard";
 import { doctors } from "../data/doctors";
 
 function Home({ onNavigate }) {
+  const totalSlots = doctors.reduce((total, doctor) => total + doctor.availability.length, 0);
+
   return (
     <main>
       <section className="hero">
@@ -32,7 +34,7 @@ function Home({ onNavigate }) {
             </div>
             <div>
               <span>Slots</span>
-              <strong>32</strong>
+              <strong>{totalSlots}</strong>
             </div>
             <div>
               <span>Support</span>
