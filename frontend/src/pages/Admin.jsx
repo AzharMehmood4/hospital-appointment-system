@@ -5,10 +5,12 @@ import { doctors } from "../data/doctors";
 function Admin() {
   const [appointments, setAppointments] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [message, setMessage] = useState("");
 
   useEffect(() => {
     getAppointments()
       .then((res) => setAppointments(res.data))
+      .catch(() => setMessage("Could not load dashboard statistics."))
       .finally(() => setIsLoading(false));
   }, []);
 
@@ -35,6 +37,8 @@ function Admin() {
         <h1>Clinic Overview</h1>
         <p>Track activity, patient flow, doctor capacity, and appointment outcomes.</p>
       </section>
+
+      {message && <p className="notice" aria-live="polite">{message}</p>}
 
       {isLoading ? (
         <div className="empty-state">Loading dashboard...</div>
