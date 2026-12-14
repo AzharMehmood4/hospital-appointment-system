@@ -2,6 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import { getAppointments } from "../services/api";
 import { doctors } from "../data/doctors";
 
+function getToday() {
+  const localDate = new Date();
+  localDate.setMinutes(localDate.getMinutes() - localDate.getTimezoneOffset());
+  return localDate.toISOString().slice(0, 10);
+}
+
 function Admin() {
   const [appointments, setAppointments] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -15,7 +21,7 @@ function Admin() {
   }, []);
 
   const stats = useMemo(() => {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = getToday();
     const uniquePatients = new Set(appointments.map((item) => item.email || item.patientName));
 
     return [
