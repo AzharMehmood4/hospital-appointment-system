@@ -18,14 +18,9 @@ router.post("/", async (req, res) => {
       reason,
     } = req.body;
 
-    if (
-      !patientName ||
-      !email ||
-      !phone ||
-      !doctor ||
-      !appointmentDate ||
-      !appointmentTime
-    ) {
+    const requiredFields = [patientName, email, phone, doctor, appointmentDate, appointmentTime];
+
+    if (requiredFields.some((value) => typeof value !== "string" || !value.trim())) {
       return res.status(400).json({ message: "Please fill all required fields" });
     }
 
