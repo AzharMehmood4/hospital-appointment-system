@@ -29,6 +29,10 @@ router.post("/", async (req, res) => {
       return res.status(400).json({ message: "Please fill all required fields" });
     }
 
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      return res.status(400).json({ message: "Please provide a valid email address" });
+    }
+
     const existing = await Appointment.findOne({
       doctor,
       appointmentDate,
