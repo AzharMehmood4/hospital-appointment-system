@@ -25,7 +25,7 @@ function BookAppointment({ queryDoctor, onNavigate }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    if (queryDoctor) {
+    if (doctors.some((doctor) => doctor.name === queryDoctor)) {
       setFormData((current) => ({ ...current, doctor: queryDoctor }));
     }
   }, [queryDoctor]);
