@@ -5,21 +5,25 @@ const appointmentSchema = new mongoose.Schema(
     patientName: {
       type: String,
       required: true,
+      trim: true,
     },
 
     email: {
       type: String,
       required: true,
+      trim: true,
     },
 
     phone: {
       type: String,
       required: true,
+      trim: true,
     },
 
     doctor: {
       type: String,
       required: true,
+      trim: true,
     },
 
     appointmentDate: {
@@ -35,6 +39,7 @@ const appointmentSchema = new mongoose.Schema(
     reason: {
       type: String,
       default: "",
+      trim: true,
     },
 
     status: {
