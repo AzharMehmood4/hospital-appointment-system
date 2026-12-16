@@ -51,7 +51,7 @@ router.post("/", async (req, res) => {
 
     res.status(201).json(newAppointment);
   } catch (err) {
-    res.status(500).json(err.message);
+    res.status(500).json({ message: err.message });
   }
 });
 
