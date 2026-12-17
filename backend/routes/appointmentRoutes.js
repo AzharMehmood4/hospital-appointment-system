@@ -1,4 +1,5 @@
 const express = require("express");
+const mongoose = require("mongoose");
 const router = express.Router();
 
 const Appointment = require("../models/Appointment");
@@ -90,6 +91,10 @@ router.put("/:id", async (req, res) => {
   try {
     const { status } = req.body;
 
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ message: "Invalid appointment ID" });
+    }
+
     if (!validStatuses.includes(status)) {
       return res.status(400).json({ message: "Invalid appointment status" });
     }
@@ -113,6 +118,10 @@ router.put("/:id", async (req, res) => {
 // DELETE appointment
 router.delete("/:id", async (req, res) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ message: "Invalid appointment ID" });
+    }
+
     const appointment = await Appointment.findByIdAndDelete(req.params.id);
 
     if (!appointment) {
