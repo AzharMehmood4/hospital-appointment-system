@@ -57,9 +57,9 @@ The backend listens on `http://localhost:5000` by default.
    ```bash
    npm install
    ```
-3. Create a `.env` file in `frontend/` if you want to override the backend URL:
+3. Create a `.env` file in `frontend/` to connect the app to the local backend:
    ```env
-   VITE_API_BASE_URL=https://hospital-appointment-system-f7qf.vercel.app/api/appointments
+   VITE_API_BASE_URL=http://localhost:5000/api/appointments
    ```
 4. Start the development server:
    ```bash
